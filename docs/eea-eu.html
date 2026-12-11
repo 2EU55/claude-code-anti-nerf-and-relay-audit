@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <title>EEA / EU LLM API Relay Survival &amp; Claude Code Audit (DE / FR / NL / ES / EN · Dec 2026) | Jvlang AI</title>
+  <meta name="description" content="European (EEA) developer audit on 2026-12-11: only 360 of 775 LLM API relays online (46.5%), EUR cost impact of OpenAI Dec 11 gpt-5/o3 sunset &amp; Gemini 4 price hike, GDPR routing, and Claude Code anti-nerf tuning.">
+  <link rel="canonical" href="https://jvlangai.com/alive">
+  <link rel="alternate" hreflang="zh-CN" href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/">
+  <link rel="alternate" hreflang="en" href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/en.html">
+  <link rel="alternate" hreflang="en-EU" href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/eea-eu.html">
+  <link rel="alternate" hreflang="de" href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/eea-eu.html">
+  <link rel="alternate" hreflang="fr" href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/eea-eu.html">
+  <link rel="alternate" hreflang="nl" href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/eea-eu.html">
+  <link rel="alternate" hreflang="es" href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/eea-eu.html">
+  <link rel="alternate" hreflang="x-default" href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="EEA / EU LLM API Relay Survival &amp; Claude Code Audit (DE/FR/NL/ES · 2026-12-11)">
+  <meta property="og:image" content="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/discover-1200x630.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+:root { color-scheme: dark; --bg:#0b1220; --card:#111c33; --border:#243454; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --warn:#fbbf24; --danger:#f87171; --ok:#34d399; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 28px 18px 64px; }
+.nav { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px; font-size:14px; }
+.nav a { color:var(--accent); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:999px; background:#0f172a; }
+.nav a.active { background:#1e3a8a; color:#fff; border-color:#38bdf8; }
+h1 { font-size: 28px; line-height:1.3; margin: 0 0 12px; color:#f8fafc; }
+h2 { font-size: 20px; margin: 28px 0 12px; color:#f1f5f9; border-left:4px solid var(--accent); padding-left:10px; }
+.lead { background:var(--card); border:1px solid #38bdf8; border-radius:12px; padding:16px 18px; font-size:16px; margin:14px 0 20px; }
+.hero-img { width:100%; height:auto; border-radius:14px; border:1px solid var(--border); display:block; margin:16px 0; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:16px 0; }
+.stat { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; }
+.stat b { display:block; font-size:26px; color:var(--accent); }
+table { width:100%; border-collapse:collapse; margin:14px 0; background:var(--card); border:1px solid var(--border); font-size:14px; }
+th, td { padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+th { background:#16233f; color:#f8fafc; }
+code { background:#1e293b; padding:2px 6px; border-radius:5px; font-size:13px; color:#7dd3fc; }
+pre { background:#0f172a; border:1px solid var(--border); border-radius:10px; padding:14px; overflow-x:auto; font-size:13px; }
+.cta { display:flex; flex-wrap:wrap; gap:12px; margin:24px 0; }
+.btn { display:inline-block; padding:12px 18px; border-radius:10px; font-weight:700; text-decoration:none; background:var(--accent); color:#0b1220; }
+.btn.sec { background:#1e293b; color:#f8fafc; border:1px solid var(--border); }
+details { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px 14px; margin:10px 0; }
+summary { cursor:pointer; font-weight:700; color:#f8fafc; }
+footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; }
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Dataset","name":"EEA / EU Developer Benchmark: 775 LLM API Relays Survival, EUR Pricing & GDPR Audit (2026-12-11)","description":"Multilingual European (DE/FR/NL/ES/EN) open benchmark tracking 775 LLM API gateways (46.5% online, 413 offline), EUR cost impact after Dec 11 OpenAI deprecations, and Claude Code anti-nerf settings.","dateModified":"2026-12-11","spatialCoverage":"European Economic Area (EEA)","url":"https://jvlangai.com/alive"},{"@type":"ImageObject","url":"https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/discover-1200x630.svg","width":1200,"height":630},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie hoch ist die Ausfallquote von LLM-API-Relays für EU-Entwickler im Dezember 2026?","acceptedAnswer":{"@type":"Answer","text":"Am 11.12.2026 waren nur 360 von 775 geprüften Gateways online (46,5 %); 413 sind seit mindestens 3 Tagen offline. Prüfen Sie vor jeder Aufladung den Live-Status auf jvlangai.com/alive."}},{"@type":"Question","name":"Comment vérifier si un relais API Claude respecte le cache 10 % et la signature thinking.signature en Europe ?","acceptedAnswer":{"@type":"Answer","text":"Vérifiez la présence du bloc cryptographique thinking.signature dans /v1/messages et contrôlez que cache_read_input_tokens est facturé à 10 % et non 30 %."}},{"@type":"Question","name":"Wat zijn de gevolgen voor Nederlandse en Europese teams na de OpenAI gpt-5/o3-uitfasering op 11 december?","acceptedAnswer":{"@type":"Answer","text":"130 relais tonen nog steeds uitgefaseerde gpt-5-modellen en 100 tonen o3, wat directe HTTP 404/400-fouten veroorzaakt in Codex CLI en agent-pipelines."}},{"@type":"Question","name":"¿Cómo afecta la subida de Gemini 4 y los límites de 5 horas a desarrolladores en España y la UE?","acceptedAnswer":{"@type":"Answer","text":"Gemini 4 Argon se redirige el 15/12 a Carbon ($4/$20, ~€3,70/€18,50) y los planes Coding Plan de 5 horas se agotan rápido por llamadas internas 5x-30x."}},{"@type":"Question","name":"Does this EEA benchmark expose private API keys or require login?","acceptedAnswer":{"@type":"Answer","text":"No. All 775 relay checks use public endpoints only, require zero login, and publish live RSS updates at jvlangai.com/feed.xml."}}]}]}</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/">中文实测版</a>
+    <a href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/en.html">Global English</a>
+    <a class="active" href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/eea-eu.html">EEA Europe (DE/FR/NL/ES/EN)</a>
+    <a href="https://jvlangai.com/alive?utm_campaign=g1030-20&amp;utm_source=github_anti_nerf_eea">Live Uptime Index ↗</a>
+    <a href="https://jvlangai.com/feed.xml">RSS /feed.xml</a>
+  </nav>
+
+  <h1>EEA / EU LLM API Relay Survival, EUR Cost &amp; Claude Code Audit (2026-12-11)</h1>
+  <div class="lead">
+    <strong>EEA Executive Summary (2026-12-11):</strong> Across <strong>775 monitored LLM API relays</strong>, only <strong>360 remain online (46.5%)</strong> while <strong>413 are offline</strong>. Following OpenAI's Dec 11 <code>gpt-5</code>/<code>o3</code> sunset and Google's Dec 15 <code>gemini-4-argon</code> migration (€3.70/€18.50 per 1M tokens on Carbon), European teams should verify live green status on <a href="https://jvlangai.com/alive?utm_campaign=g1030-20&amp;utm_source=github_anti_nerf_eea" style="color:#38bdf8">jvlangai.com/alive</a> before funding any third-party gateway.
+  </div>
+
+  <img class="hero-img" src="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/discover-1200x630.svg" width="1200" height="630" alt="EEA 2026-12-11 LLM API Relay Survival & Claude Code Audit">
+
+  <h2>1. Regional Briefings (DE / FR / NL / ES · GDPR &amp; EUR Focus)</h2>
+  <table>
+    <thead><tr><th>Region / Language</th><th>Key Technical Takeaway (2026-12-11)</th><th>Primary Risk for EU Teams</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Deutsch (DE/AT/CH)</strong></td><td>Nur <strong>360/775 Relays online (46,5 %)</strong>; 130 führen noch abgeschaltetes <code>gpt-5</code>. Setzen Sie <code>CLAUDE_CODE_EFFORT_LEVEL=high</code> und <code>CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING=1</code>; meiden Sie <code>DISABLE_NONESSENTIAL_TRAFFIC=1</code> (1h→5m Cache-Verlust).</td><td>DSGVO-Datenfluss + 30 % statt 10 % Cache-Aufschlag bei intransparenten Relays.</td></tr>
+      <tr><td><strong>Français (FR/BE)</strong></td><td>Seuls <strong>360 relais sur 775 (46,5 %)</strong> répondent le 11/12/2026 (413 hors ligne). Vérifiez la signature cryptographique <code>thinking.signature</code> et évitez les relais facturant 30 % le Prompt Cache.</td><td>Rupture RGPD et erreurs HTTP 404/400 post-arrêt <code>gpt-5</code>/<code>o3</code>.</td></tr>
+      <tr><td><strong>Nederlands (NL/BE)</strong></td><td>Slechts <strong>360 van 775 LLM-relais online (46,5 %)</strong>; 413 offline. Controleer op 10 % vs 30 % cachetarieven en verifieer live uptime op <code>jvlangai.com/alive</code> voordat je in EUR opwaardeert.</td><td>Onverwachte downtime en verborgen model-swaps bij goedkope proxies.</td></tr>
+      <tr><td><strong>Español (ES/EU)</strong></td><td>Solo <strong>360 de 775 gateways activos (46,5 %)</strong> el 11/12/2026. Ante la migración de Gemini 4 Argon el 15/12 (~€3,70/€18,50) y límites de 5h con 5–30x llamadas internas, audita el estado verde en vivo.</td><td>Sobrecoste x3 en caché y caída de pipelines Codex/Claude Code.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. EU Engineering Checklist (Frankfurt / Amsterdam Latency &amp; GDPR)</h2>
+  <ol>
+    <li><strong>Separate PII from third-party relays:</strong> Keep regulated EU customer data on EU-region official cloud endpoints (<code>europe-west3</code> / Bedrock Frankfurt) and use verified relays strictly for non-PII coding workloads.</li>
+    <li><strong>Verify live uptime before EUR deposit:</strong> Check <a href="https://jvlangai.com/alive?utm_campaign=g1030-20&amp;utm_source=github_anti_nerf_eea" style="color:#38bdf8">jvlangai.com/alive</a> to avoid the 413 dead gateways.</li>
+    <li><strong>Prevent silent Claude Code nerfing:</strong> Lock <code>CLAUDE_CODE_EFFORT_LEVEL=high</code> and audit <code>thinking.signature</code> integrity.</li>
+    <li><strong>Track daily changes via RSS:</strong> Subscribe to <a href="https://jvlangai.com/feed.xml" style="color:#38bdf8">https://jvlangai.com/feed.xml</a> (zero login, standard RSS 2.0).</li>
+  </ol>
+
+  <div class="cta">
+    <a class="btn" href="https://jvlangai.com/alive?utm_campaign=g1030-20&amp;utm_source=github_anti_nerf_eea">Check 775 Relays Live Status (EEA) ↗</a>
+    <a class="btn sec" href="https://2eu55.github.io/llm-api-pricing-vs-coding-plan/eea-eu.html">EU Pricing vs Coding Plan ↗</a>
+    <a class="btn sec" href="https://2eu55.github.io/claude-code-codex-api-relay-guide/eea-troubleshoot.html">EU CLI Troubleshooting ↗</a>
+  </div>
+
+  <h2>3. EEA Frequently Asked Questions</h2>
+  <details open><summary>1. Wie hoch ist die Ausfallquote von LLM-API-Relays am 11.12.2026?</summary><p>360 von 775 getesteten Gateways sind online (46,5 %); 413 gelten als offline.</p></details>
+  <details><summary>2. Comment détecter un relais qui gonfle la facture Prompt Cache à 30 % ?</summary><p>Comparez les jetons <code>cache_read_input_tokens</code> au tarif officiel Anthropic de 10 % sur deux requêtes consécutives.</p></details>
+  <details><summary>3. Waarom falen Codex CLI-requests na 11 december 2026?</summary><p>OpenAI heeft <code>gpt-5</code> en <code>o3</code> uitgefaseerd; 130 relais tonen deze dode modellen nog steeds zonder <code>wire_api="responses"</code>.</p></details>
+  <details><summary>4. ¿Qué ocurre el 15 de diciembre con Gemini 4 Argon?</summary><p>Google redirige automáticamente <code>gemini-4-argon</code> a Gemini 4 Carbon ($4/$20, ~€3,70/€18,50) y Flash duplica tarifa el 01/01/2027.</p></details>
+  <details><summary>5. Where can EU journalists verify raw summary metrics?</summary><p>Open JSON snapshot at <a href="https://github.com/2EU55/claude-code-anti-nerf-and-relay-audit/blob/main/data/anti-nerf-audit-2026-12-11.json" style="color:#38bdf8">anti-nerf-audit-2026-12-11.json</a> and live index at <a href="https://jvlangai.com/alive" style="color:#38bdf8">jvlangai.com/alive</a>.</p></details>
+
+  <footer>Jvlang AI Open Data · <a href="https://jvlangai.com/alive?utm_campaign=g1030-20" style="color:#38bdf8">jvlangai.com/alive</a> · <a href="https://jvlangai.com/feed.xml" style="color:#38bdf8">RSS /feed.xml</a></footer>
+</div>
+</body>
+</html>

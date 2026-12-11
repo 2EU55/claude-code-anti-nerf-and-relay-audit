@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <title>Claude Code Anti-Nerf Tuning, 1h→5m Cache Trap &amp; 775 LLM Relay Audit (Dec 2026) | Jvlang AI</title>
+  <meta name="description" content="2026-12-11 audit of 775 LLM API relays: only 360 online (46.5%), 413 offline alerts. Fix Claude Code silent nerfing, avoid the 1h-to-5m prompt cache trap, and verify thinking.signature authenticity.">
+  <link rel="canonical" href="https://jvlangai.com/alive">
+  <link rel="alternate" hreflang="zh-CN" href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/">
+  <link rel="alternate" hreflang="en" href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/en.html">
+  <link rel="alternate" hreflang="en-EU" href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/eea-eu.html">
+  <link rel="alternate" hreflang="de" href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/eea-eu.html">
+  <link rel="alternate" hreflang="fr" href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/eea-eu.html">
+  <link rel="alternate" hreflang="x-default" href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Code Anti-Nerf Tuning &amp; 775 LLM Relay Survival Audit (Dec 2026)">
+  <meta property="og:image" content="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/discover-1200x630.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+:root { color-scheme: dark; --bg:#0b1220; --card:#111c33; --border:#243454; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --warn:#fbbf24; --danger:#f87171; --ok:#34d399; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 28px 18px 64px; }
+.nav { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px; font-size:14px; }
+.nav a { color:var(--accent); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:999px; background:#0f172a; }
+.nav a.active { background:#1e3a8a; color:#fff; border-color:#38bdf8; }
+h1 { font-size: 28px; line-height:1.3; margin: 0 0 12px; color:#f8fafc; }
+h2 { font-size: 20px; margin: 28px 0 12px; color:#f1f5f9; border-left:4px solid var(--accent); padding-left:10px; }
+.lead { background:var(--card); border:1px solid #38bdf8; border-radius:12px; padding:16px 18px; font-size:16px; margin:14px 0 20px; }
+.hero-img { width:100%; height:auto; border-radius:14px; border:1px solid var(--border); display:block; margin:16px 0; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:16px 0; }
+.stat { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; }
+.stat b { display:block; font-size:26px; color:var(--accent); }
+table { width:100%; border-collapse:collapse; margin:14px 0; background:var(--card); border:1px solid var(--border); font-size:14px; }
+th, td { padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+th { background:#16233f; color:#f8fafc; }
+code { background:#1e293b; padding:2px 6px; border-radius:5px; font-size:13px; color:#7dd3fc; }
+pre { background:#0f172a; border:1px solid var(--border); border-radius:10px; padding:14px; overflow-x:auto; font-size:13px; }
+.cta { display:flex; flex-wrap:wrap; gap:12px; margin:24px 0; }
+.btn { display:inline-block; padding:12px 18px; border-radius:10px; font-weight:700; text-decoration:none; background:var(--accent); color:#0b1220; }
+.btn.sec { background:#1e293b; color:#f8fafc; border:1px solid var(--border); }
+details { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px 14px; margin:10px 0; }
+summary { cursor:pointer; font-weight:700; color:#f8fafc; }
+footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; }
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Dataset","name":"Jvlang AI 775 LLM Relay Survival & Claude Code Anti-Nerf Benchmark (2026-12-11)","description":"Automated probe of 775 LLM API relays showing 46.5% survival (360 online, 413 offline), 130 relays still listing deprecated gpt-5, and Claude Code cache/effort tuning benchmarks.","dateModified":"2026-12-11","url":"https://jvlangai.com/alive"},{"@type":"ImageObject","url":"https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/discover-1200x630.svg","width":1200,"height":630},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does Claude Code feel nerfed or fail with HTTP 400 on third-party relays?","acceptedAnswer":{"@type":"Answer","text":"Default effort levels may downshift unless CLAUDE_CODE_EFFORT_LEVEL=high is set, and many New-API relays reject adaptive thinking payloads (fix with CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING=1)."}},{"@type":"Question","name":"Does CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 break 1-hour Prompt Caching?","acceptedAnswer":{"@type":"Answer","text":"Yes. Blindly enabling it can shrink Anthropic 1-hour prompt cache TTL down to 5 minutes, causing 2x-3x higher input token costs during multi-file coding sessions."}},{"@type":"Question","name":"How many LLM API relays are actually online in December 2026?","acceptedAnswer":{"@type":"Answer","text":"As of 2026-12-11, Jvlang AI automated probes show 360 of 775 monitored relays online (46.5%) and 413 offline for 3+ consecutive days. Always check jvlangai.com/alive before topping up."}},{"@type":"Question","name":"How can developers verify a relay is not silently swapping Claude models?","acceptedAnswer":{"@type":"Answer","text":"Inspect the /v1/messages response for a valid cryptographic thinking.signature block and verify cache_read_input_tokens billing matches the 10% official cache read rate rather than a 30% markup."}},{"@type":"Question","name":"How do 5-hour rolling Coding Plans compare with pay-as-you-go relays?","acceptedAnswer":{"@type":"Answer","text":"In agentic coding tools, a single user prompt triggers 5x-30x background tool calls, exhausting 5-hour rolling windows quickly. Pairing a compliant cloud plan with a live-verified relay avoids mid-sprint lockouts."}}]}]}</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/">中文实测版</a>
+    <a class="active" href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/en.html">Global English</a>
+    <a href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/eea-eu.html">EEA Europe (EN/DE/FR/NL/ES)</a>
+    <a href="https://jvlangai.com/alive?utm_campaign=g1030-20&amp;utm_source=github_anti_nerf_en">Live Uptime Index ↗</a>
+    <a href="https://jvlangai.com/feed.xml">RSS /feed.xml</a>
+  </nav>
+
+  <h1>Claude Code Anti-Nerf Tuning, 1h→5m Cache Trap &amp; 775 LLM Relay Audit (Dec 2026)</h1>
+  <div class="lead">
+    <strong>Key Finding (2026-12-11):</strong> Automated monitoring across <strong>775 LLM API relays</strong> shows only <strong>360 online (46.5%)</strong> and <strong>413 offline</strong>; 130 relays still list deprecated <code>gpt-5</code> after OpenAI's Dec 11 sunset. Because relays go dark or alter multipliers daily, verify today's green status on <a href="https://jvlangai.com/alive?utm_campaign=g1030-20&amp;utm_source=github_anti_nerf_en" style="color:#38bdf8">jvlangai.com/alive</a> before depositing funds.
+  </div>
+
+  <img class="hero-img" src="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/discover-1200x630.svg" width="1200" height="630" alt="2026-12-11 Claude Code Anti-Nerf and 775 LLM Relay Survival Benchmark">
+
+  <h2>1. Claude Code Anti-Nerf &amp; Cache Safety Matrix</h2>
+  <table>
+    <thead><tr><th>Setting / Signal</th><th>Recommended Value</th><th>Observed Cost &amp; Reliability Impact</th></tr></thead>
+    <tbody>
+      <tr><td><code>CLAUDE_CODE_EFFORT_LEVEL</code></td><td><code>high</code></td><td>Prevents silent reasoning downgrade on multi-file refactors.</td></tr>
+      <tr><td><code>MAX_THINKING_TOKENS</code></td><td><code>16000</code></td><td>Keeps deep reasoning active without runaway single-turn spend.</td></tr>
+      <tr><td><code>CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING</code></td><td><code>1</code></td><td>Eliminates HTTP 400 errors on third-party New-API / One-API gateways.</td></tr>
+      <tr><td><code>CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC</code></td><td><strong>Avoid =1</strong></td><td>Can drop 1h prompt cache TTL to 5m, multiplying token spend 2x–3x.</td></tr>
+      <tr><td><code>thinking.signature</code></td><td>Verify cryptographic block</td><td>Detects model-swapping proxies; combine with 10% vs 30% cache billing checks.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. 4-Step Verification Checklist Before Funding Any Relay</h2>
+  <ol>
+    <li><strong>Check 30-day live uptime first:</strong> Confirm the domain is in the 360/775 online pool at <a href="https://jvlangai.com/alive?utm_campaign=g1030-20&amp;utm_source=github_anti_nerf_en" style="color:#38bdf8">jvlangai.com/alive</a> rather than the 413 offline alert list.</li>
+    <li><strong>Audit deprecated model listings:</strong> Avoid relays still selling sunset <code>gpt-5</code>/<code>o3</code> (Dec 11) or unannounced <code>gemini-4-argon</code> (Dec 15 auto-route to $4/$20 Carbon).</li>
+    <li><strong>Lock effort and preserve 1h cache:</strong> Export <code>CLAUDE_CODE_EFFORT_LEVEL=high</code> without killing essential cache keep-alive signals.</li>
+    <li><strong>Subscribe to outage RSS/alerts:</strong> Follow <a href="https://jvlangai.com/feed.xml" style="color:#38bdf8">jvlangai.com/feed.xml</a> or free outage email alerts on <code>/alive</code>.</li>
+  </ol>
+
+  <div class="cta">
+    <a class="btn" href="https://jvlangai.com/alive?utm_campaign=g1030-20&amp;utm_source=github_anti_nerf_en">Verify 775 Relays Live Green Status ↗</a>
+    <a class="btn sec" href="https://jvlangai.com/best/claude-api?utm_campaign=tutorial-share&amp;utm_source=github_anti_nerf_en">Stable Claude API Relays ↗</a>
+    <a class="btn sec" href="https://jvlangai.com/best/codex-api?utm_campaign=tutorial-share&amp;utm_source=github_anti_nerf_en">Codex / Responses API Relays ↗</a>
+  </div>
+
+  <h2>3. Frequently Asked Questions</h2>
+  <details open><summary>1. Why does Claude Code return HTTP 400 on third-party relays?</summary><p>Many New-API gateways fail to parse adaptive thinking fields. Set <code>CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING=1</code> and verify live compatibility on jvlangai.com/best/claude-api.</p></details>
+  <details><summary>2. How does the 1h-to-5m prompt cache trap happen?</summary><p>Enabling <code>CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1</code> can shorten extended cache retention to 5 minutes, causing full input re-billing on every pause.</p></details>
+  <details><summary>3. Why do 5-hour rolling Coding Plans run out so fast?</summary><p>Agentic loops emit 5x–30x background tool calls per user prompt, rapidly saturating fixed 5-hour windows.</p></details>
+  <details><summary>4. How do I spot a 30% predatory cache markup?</summary><p>Compare billed cache-read tokens against Anthropic's 10% base input rate; relays charging 30% triple long-context agent costs.</p></details>
+  <details><summary>5. Where is the open JSON snapshot hosted?</summary><p>Summary metrics are published daily in <a href="https://github.com/2EU55/claude-code-anti-nerf-and-relay-audit/blob/main/data/anti-nerf-audit-2026-12-11.json" style="color:#38bdf8">anti-nerf-audit-2026-12-11.json</a> with live verification at <a href="https://jvlangai.com/alive" style="color:#38bdf8">jvlangai.com/alive</a>.</p></details>
+
+  <footer>Published by Jvlang AI · <a href="https://jvlangai.com/alive?utm_campaign=g1030-20" style="color:#38bdf8">jvlangai.com/alive</a> · <a href="https://jvlangai.com/feed.xml" style="color:#38bdf8">RSS 2.0</a></footer>
+</div>
+</body>
+</html>

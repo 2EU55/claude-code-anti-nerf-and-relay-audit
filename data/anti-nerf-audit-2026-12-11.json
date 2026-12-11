@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "date": "2026-12-11",
+  "source": "https://jvlangai.com/alive",
+  "rssFeed": "https://jvlangai.com/feed.xml",
+  "methodology": "Automated daily HTTP + /api/pricing probe across 775 public LLM API relays (New-API / One-API). Summary metrics only; verify live green status on jvlangai.com/alive before topping up.",
+  "headlineStats": {
+    "monitoredRelays": 775,
+    "onlineRelays": 360,
+    "survivalRatePct": 46.5,
+    "offlineAlertRelays": 413,
+    "deprecatedGpt5StillListed": 130,
+    "deprecatedO3StillListed": 100,
+    "geminiStableRelays": 216
+  },
+  "claudeCodeAntiNerfEnv": [
+    {
+      "variable": "CLAUDE_CODE_EFFORT_LEVEL",
+      "recommended": "high",
+      "impact": "Prevents silent downgrade to low-reasoning effort on complex multi-file edits."
+    },
+    {
+      "variable": "MAX_THINKING_TOKENS",
+      "recommended": "16000",
+      "impact": "Caps runaway thinking bills while keeping deep reasoning active for architecture tasks."
+    },
+    {
+      "variable": "CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING",
+      "recommended": "1",
+      "impact": "Fixes HTTP 400 Invalid Request on third-party New-API/One-API relays that reject adaptive thinking payloads."
+    },
+    {
+      "variable": "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+      "recommended": "DO NOT SET =1 blindly",
+      "impact": "Setting =1 can shrink Anthropic 1-hour Prompt Cache TTL down to 5 minutes, multiplying token costs in long sessions."
+    }
+  ],
+  "codingPlanVsRelayMatrix": [
+    {
+      "track": "Official Cloud Coding Plan (Aliyun Bailian / Volcengine Ark / Zhipu)",
+      "billingUnit": "5-hour rolling window (each prompt triggers 5x-30x background tool calls)",
+      "cachePolicy": "Vendor-managed",
+      "riskLevel": "Low (official SLA & invoice)",
+      "bestFor": "Steady daily coding under predictable quotas"
+    },
+    {
+      "track": "Verified Stable LLM API Relay (Top 360/775 online on jvlangai.com/alive)",
+      "billingUnit": "Pay-as-you-go token multiplier (check 10% vs 30% Prompt Cache)",
+      "cachePolicy": "10% official cache read on honest relays; 30% surcharge on predatory relays",
+      "riskLevel": "Medium (413/775 offline — check live status before top-up)",
+      "bestFor": "Burst multi-agent workloads & frontier Claude/Codex/Gemini access"
+    },
+    {
+      "track": "Direct Official Account / Recharge (/gpt-recharge)",
+      "billingUnit": "Flat monthly subscription",
+      "cachePolicy": "Native 100% authentic thinking.signature",
+      "riskLevel": "Lowest model-swap risk",
+      "bestFor": "Heavy interactive chat + zero gateway debugging"
+    }
+  ]
+}

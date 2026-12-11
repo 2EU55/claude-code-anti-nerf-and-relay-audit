@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="48" y="44" width="1104" height="542" rx="22" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <rect x="82" y="80" width="290" height="36" rx="18" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="227" y="103" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#38bdf8" text-anchor="middle">JVLANG AI AUDIT · 2026-12-11</text>
+  <text x="82" y="176" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="44" font-weight="800" fill="#f8fafc">Claude Code 防降智 &amp; 中转站验真基准</text>
+  <text x="82" y="222" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="24" font-weight="500" fill="#cbd5e1">Anti-Nerf Tuning · 5h Coding Plan Limits · 775 LLM Relay Survival Monitor</text>
+  <rect x="82" y="250" width="1036" height="4" fill="url(#accent)" rx="2"/>
+
+  <g transform="translate(82,286)">
+    <rect width="242" height="162" rx="14" fill="#1e293b" stroke="#334155"/>
+    <text x="20" y="38" font-family="sans-serif" font-size="16" fill="#94a3b8">监测中转站 / 存活率</text>
+    <text x="20" y="96" font-family="sans-serif" font-size="42" font-weight="800" fill="#38bdf8">46.5%</text>
+    <text x="20" y="132" font-family="sans-serif" font-size="16" fill="#e2e8f0">360 / 775 在线 · 413 失联</text>
+  </g>
+  <g transform="translate(346,286)">
+    <rect width="242" height="162" rx="14" fill="#1e293b" stroke="#334155"/>
+    <text x="20" y="38" font-family="sans-serif" font-size="16" fill="#94a3b8">Coding Plan 5h 限流</text>
+    <text x="20" y="96" font-family="sans-serif" font-size="42" font-weight="800" fill="#fbbf24">5~30x</text>
+    <text x="20" y="132" font-family="sans-serif" font-size="16" fill="#e2e8f0">单次提问后台真实调用倍率</text>
+  </g>
+  <g transform="translate(610,286)">
+    <rect width="242" height="162" rx="14" fill="#1e293b" stroke="#334155"/>
+    <text x="20" y="38" font-family="sans-serif" font-size="16" fill="#94a3b8">缓存缩水 / 暗改税</text>
+    <text x="20" y="96" font-family="sans-serif" font-size="42" font-weight="800" fill="#f87171">1h → 5m</text>
+    <text x="20" y="132" font-family="sans-serif" font-size="16" fill="#e2e8f0">10% vs 30% Prompt Cache</text>
+  </g>
+  <g transform="translate(874,286)">
+    <rect width="244" height="162" rx="14" fill="#1e293b" stroke="#334155"/>
+    <text x="20" y="38" font-family="sans-serif" font-size="16" fill="#94a3b8">验真防偷模型指标</text>
+    <text x="20" y="96" font-family="sans-serif" font-size="36" font-weight="800" fill="#34d399">signature</text>
+    <text x="20" y="132" font-family="sans-serif" font-size="16" fill="#e2e8f0">thinking 加密签名 + TTFT</text>
+  </g>
+
+  <text x="82" y="512" font-family="sans-serif" font-size="20" fill="#e2e8f0">实时核验今日在线绿灯、免费订阅失联预警 &amp; RSS /feed.xml：</text>
+  <text x="82" y="548" font-family="monospace" font-size="24" font-weight="700" fill="#38bdf8">https://jvlangai.com/alive  |  /best/claude-api  |  /gpt-recharge</text>
+</svg>

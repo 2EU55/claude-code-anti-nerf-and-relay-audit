@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <title>2026 Claude Code 防降智调优、国内 Coding Plan 5h 限流与 775 家中转站验真实测 | 巨浪 AI</title>
+  <meta name="description" content="2026-12-11 实测：775 家 AI API 中转站仅 360 家在线（46.5%），413 家失联预警；详解 Claude Code 防降智环境变量、1h 缓存缩水 5m 陷阱、Coding Plan 5h 滚动限流与 thinking.signature 验真法。">
+  <link rel="canonical" href="https://jvlangai.com/alive">
+  <link rel="alternate" hreflang="zh-CN" href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/">
+  <link rel="alternate" hreflang="en" href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/en.html">
+  <link rel="alternate" hreflang="en-EU" href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/eea-eu.html">
+  <link rel="alternate" hreflang="de" href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/eea-eu.html">
+  <link rel="alternate" hreflang="fr" href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/eea-eu.html">
+  <link rel="alternate" hreflang="nl" href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/eea-eu.html">
+  <link rel="alternate" hreflang="es" href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/eea-eu.html">
+  <link rel="alternate" hreflang="x-default" href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="2026 Claude Code 防降智调优、Coding Plan 5h 限流与 775 家中转站验真实测">
+  <meta property="og:description" content="775 家中转站仅 46.5% 在线（413 家失联预警），附防降智参数表、1h 缓存缩水避坑与验真步骤。">
+  <meta property="og:image" content="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/discover-1200x630.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+:root { color-scheme: dark; --bg:#0b1220; --card:#111c33; --border:#243454; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --warn:#fbbf24; --danger:#f87171; --ok:#34d399; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 28px 18px 64px; }
+.nav { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px; font-size:14px; }
+.nav a { color:var(--accent); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:999px; background:#0f172a; }
+.nav a.active { background:#1e3a8a; color:#fff; border-color:#38bdf8; }
+h1 { font-size: 28px; line-height:1.3; margin: 0 0 12px; color:#f8fafc; }
+h2 { font-size: 20px; margin: 28px 0 12px; color:#f1f5f9; border-left:4px solid var(--accent); padding-left:10px; }
+.lead { background:var(--card); border:1px solid #38bdf8; border-radius:12px; padding:16px 18px; font-size:16px; margin:14px 0 20px; }
+.hero-img { width:100%; height:auto; border-radius:14px; border:1px solid var(--border); display:block; margin:16px 0; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:16px 0; }
+.stat { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; }
+.stat b { display:block; font-size:26px; color:var(--accent); }
+table { width:100%; border-collapse:collapse; margin:14px 0; background:var(--card); border:1px solid var(--border); font-size:14px; }
+th, td { padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+th { background:#16233f; color:#f8fafc; }
+code { background:#1e293b; padding:2px 6px; border-radius:5px; font-size:13px; color:#7dd3fc; }
+pre { background:#0f172a; border:1px solid var(--border); border-radius:10px; padding:14px; overflow-x:auto; font-size:13px; }
+.cta { display:flex; flex-wrap:wrap; gap:12px; margin:24px 0; }
+.btn { display:inline-block; padding:12px 18px; border-radius:10px; font-weight:700; text-decoration:none; background:var(--accent); color:#0b1220; }
+.btn.sec { background:#1e293b; color:#f8fafc; border:1px solid var(--border); }
+details { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px 14px; margin:10px 0; }
+summary { cursor:pointer; font-weight:700; color:#f8fafc; }
+footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; }
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Dataset","name":"2026-12-11 巨浪 AI 中转站存活监控与 Claude Code 防降智参数基准","description":"覆盖 775 家公开 LLM API 中转站（360 家在线 46.5%，413 家失联预警）与 Claude Code 防降智、Prompt Cache 10% vs 30%、Coding Plan 5h 滚动限流实测数据。","dateModified":"2026-12-11","url":"https://jvlangai.com/alive","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://github.com/2EU55/claude-code-anti-nerf-and-relay-audit/blob/main/data/anti-nerf-audit-2026-12-11.json"}]},{"@type":"ImageObject","url":"https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/discover-1200x630.svg","width":1200,"height":630},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么 Claude Code 接第三方中转站会突然变笨（降智）或报 400？","acceptedAnswer":{"@type":"Answer","text":"常见原因有三：未锁 CLAUDE_CODE_EFFORT_LEVEL=high 导致默认降档、中转站不支持 Adaptive Thinking 触发 400（需设 CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING=1）、或黑心站偷换底层模型。充值前应先在 jvlangai.com/alive 核验今日在线绿灯并检查 thinking.signature 加密签名。"}},{"@type":"Question","name":"设置 CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 为什么会让账单暴涨？","acceptedAnswer":{"@type":"Answer","text":"实测盲目禁用非必要流量可能导致 Anthropic 1 小时 Prompt Cache 缩水为 5 分钟 TTL，长上下文编程会话缓存命中率骤降，叠加部分中转站 30% 缓存扣费（官方仅 10%），单日费用可翻 2~3 倍。"}},{"@type":"Question","name":"阿里云百炼/火山方舟/智谱 Coding Plan 的 5 小时限流怎么算？","acceptedAnswer":{"@type":"Answer","text":"Coding Plan 普遍采用 5 小时滚动窗口计次，而在 Claude Code 中单次自然语言提问往往自动触发 5~30 次后台工具调用与读文件请求，重度重构极易提前撞限流，建议配合稳定中转站或官方号双轨保底。"}},{"@type":"Question","name":"如何验证中转站有没有偷换 Claude 真模型？","acceptedAnswer":{"@type":"Answer","text":"发送带 extended thinking 的 /v1/messages 请求，核验返回体是否包含完整不可伪造的 thinking.signature 加密签名与 cache_read_input_tokens 字段，并在 jvlangai.com/alive 查询该站连续 30 天在线记录。"}},{"@type":"Question","name":"哪里能免费订阅中转站失联预警和每日存活 RSS？","acceptedAnswer":{"@type":"Answer","text":"巨浪 AI（jvlangai.com）每日自动巡检 775 家中转站，支持在 /alive 免费订阅失联邮件预警，并提供标准 RSS 2.0 源 https://jvlangai.com/feed.xml。"}}]}]}</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a class="active" href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/">中文实测版</a>
+    <a href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/en.html">Global English</a>
+    <a href="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/eea-eu.html">EEA Europe (EN/DE/FR/NL/ES)</a>
+    <a href="https://jvlangai.com/alive?utm_campaign=g1030-20&amp;utm_source=github_anti_nerf">巨浪 AI 实时存活榜 ↗</a>
+    <a href="https://jvlangai.com/feed.xml">RSS /feed.xml</a>
+  </nav>
+
+  <h1>2026 Claude Code 防降智调优、Coding Plan 5h 限流与 775 家中转站验真实测</h1>
+  <div class="lead">
+    <strong>核心结论（2026-12-11 实测）：</strong>巨浪 AI 当日巡检 <strong>775 家</strong> AI API 中转站仅 <strong>360 家在线（46.5%）</strong>、<strong>413 家失联预警</strong>；Claude Code 盲目禁流量会把 1h 缓存缩水为 5m，Coding Plan 单次提问实耗 <strong>5~30 次</strong>后台调用。因每日均有站点失联或改倍率，充值前务必在 <a href="https://jvlangai.com/alive?utm_campaign=g1030-20&amp;utm_source=github_anti_nerf" style="color:#38bdf8">jvlangai.com/alive</a> 核验今日在线绿灯。
+  </div>
+
+  <img class="hero-img" src="https://2eu55.github.io/claude-code-anti-nerf-and-relay-audit/discover-1200x630.svg" width="1200" height="630" alt="2026-12-11 Claude Code 防降智与 775 家中转站存活监控实测数据图">
+
+  <div class="grid">
+    <div class="stat"><b>360 / 775</b>今日实测在线（46.5% 存活率）</div>
+    <div class="stat"><b style="color:var(--danger)">413 家</b>连续失联 / 跑路预警</div>
+    <div class="stat"><b style="color:var(--warn)">5~30x</b>Coding Plan 单次提问后台调用</div>
+    <div class="stat"><b style="color:var(--ok)">10% vs 30%</b>官方缓存价 vs 黑心站暗加倍率</div>
+  </div>
+
+  <h2>一、Claude Code 防降智与缓存防翻车环境变量实测表</h2>
+  <table>
+    <thead><tr><th>环境变量 / 机制</th><th>2026-12 推荐配置</th><th>实测影响与避坑说明</th></tr></thead>
+    <tbody>
+      <tr><td><code>CLAUDE_CODE_EFFORT_LEVEL</code></td><td><code>high</code></td><td>锁定高推理强度，避免复杂多文件重构时被静默降档导致代码截断。</td></tr>
+      <tr><td><code>MAX_THINKING_TOKENS</code></td><td><code>16000</code></td><td>平衡深度思考质量与 Token 消耗上限，防止单轮思考烧光余额。</td></tr>
+      <tr><td><code>CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING</code></td><td><code>1</code></td><td>解决大量 New-API/One-API 中转站不支持新版自适应思考报 HTTP 400。</td></tr>
+      <tr><td><code>CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC</code></td><td><strong>切勿盲目设为 1</strong></td><td>强行设 1 会使 1 小时 Prompt Cache 缩水为 5 分钟 TTL，长会话账单暴涨 2~3 倍。</td></tr>
+      <tr><td><code>thinking.signature</code> 验真</td><td>核对返回体加密签名</td><td>真 Claude 思考块带不可伪造加密签名；缺失或结构异常大概率被偷换廉价模型。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>二、国内 Coding Plan（5h 限流） vs 稳定中转站 vs 成品号三轨对比</h2>
+  <table>
+    <thead><tr><th>方案轨道</th><th>真实计费 / 限流机制</th><th>风险与适用场景</th><th>实时核价入口</th></tr></thead>
+    <tbody>
+      <tr><td><strong>合规云大厂 Coding Plan</strong><br>（阿里云百炼 / 火山方舟 / 智谱）</td><td>5 小时滚动窗口；单次提问触发 <strong>5~30 次</strong>后台工具调用，高峰期易撞限流</td><td>可开票、零跑路风险；适合日常匀速开发保底</td><td><a href="https://jvlangai.com/best/claude-api?utm_campaign=tutorial-share&amp;utm_source=github_anti_nerf" style="color:#38bdf8">查看对比 ↗</a></td></tr>
+      <tr><td><strong>实测在线稳定中转站</strong><br>（360/775 绿灯池）</td><td>按量计费；需核验 <strong>10% 真缓存</strong>（避开 30% 暗加倍率）与 12/11 停服清单（130 家仍挂已下线 gpt-5）</td><td>突发多 Agent 并发不受 5h 窗口限制；务必小额分批充值</td><td><a href="https://jvlangai.com/alive?utm_campaign=g1030-20&amp;utm_source=github_anti_nerf" style="color:#38bdf8">核验今日绿灯 ↗</a></td></tr>
+      <tr><td><strong>官方直连成品号 / 代充</strong><br>（Claude / ChatGPT）</td><td>固定月费，100% 原生 <code>thinking.signature</code> 与官方缓存</td><td>免折腾网关与报错；重度交互对话综合成本最低</td><td><a href="https://jvlangai.com/gpt-recharge?utm_campaign=tutorial-share&amp;utm_source=github_anti_nerf" style="color:#38bdf8">直达号店 ↗</a></td></tr>
+    </tbody>
+  </table>
+
+  <h2>三、4 步防跑路与防降智上线检查流程</h2>
+  <ol>
+    <li><strong>第一步核验今日在线绿灯：</strong>充值前打开 <a href="https://jvlangai.com/alive?utm_campaign=g1030-20&amp;utm_source=github_anti_nerf" style="color:#38bdf8">jvlangai.com/alive</a> 确认目标站点近 30 天连续在线，排除 413 家失联预警名单。</li>
+    <li><strong>第二步避开已停服僵尸模型：</strong>OpenAI 已于 2026-12-11 下线 gpt-5/o3，Google Gemini 4 Argon 将于 12-15 弃用，切勿充值仍在兜售旧模型的僵尸站。</li>
+    <li><strong>第三步配置防降智双变量：</strong>导出 <code>CLAUDE_CODE_EFFORT_LEVEL=high</code> 与 <code>CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING=1</code>，但不要盲目开启 <code>DISABLE_NONESSENTIAL_TRAFFIC=1</code> 以免 1h 缓存失效。</li>
+    <li><strong>第四步订阅失联预警与 RSS：</strong>在巨浪 AI 免费提交预警邮箱或订阅 <code>https://jvlangai.com/feed.xml</code>，站点头天异常次日即知。</li>
+  </ol>
+
+  <div class="cta">
+    <a class="btn" href="https://jvlangai.com/alive?utm_campaign=g1030-20&amp;utm_source=github_anti_nerf">立即核验 775 家中转站今日在线绿灯 ↗</a>
+    <a class="btn sec" href="https://jvlangai.com/best/claude-api?utm_campaign=tutorial-share&amp;utm_source=github_anti_nerf">Claude 稳定低价站实时榜 ↗</a>
+    <a class="btn sec" href="https://jvlangai.com/gpt-recharge?utm_campaign=tutorial-share&amp;utm_source=github_anti_nerf">成品号 / 官订直购 ↗</a>
+  </div>
+
+  <h2>四、高频实战问答（FAQ）</h2>
+  <details open><summary>1. 为什么 Claude Code 接第三方中转站会突然降智或报 400？</summary><p>常见原因有三：未锁 <code>CLAUDE_CODE_EFFORT_LEVEL=high</code>、中转站不兼容 Adaptive Thinking（设 <code>CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING=1</code> 可解），或遭遇黑心站偷换模型。</p></details>
+  <details><summary>2. 为什么设置 CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 反而更费钱？</summary><p>禁用非必要流量会触发缓存策略降级，使 1 小时 Prompt Cache 缩水为 5 分钟 TTL，多轮编程上下文反复重算全价输入 Token。</p></details>
+  <details><summary>3. 国内 Coding Plan 的 5 小时限流够重度编程用吗？</summary><p>单次自然语言任务常触发 5~30 次后台工具调用，轻中度够用，但重度 Agent 并发极易撞限流，建议搭配实测在线稳定中转站双轨切换。</p></details>
+  <details><summary>4. 如何判断中转站是不是 10% 真缓存还是 30% 暗加倍率？</summary><p>连续发送两轮相同前缀请求，核对返回 <code>usage.cache_read_input_tokens</code> 与后台扣费差额；官方缓存读取为原价 10%，超过即存在倍率溢价。</p></details>
+  <details><summary>5. 这份数据多久更新一次？如何实时获取？</summary><p>数据由巨浪 AI 每日自动探测并发布至 <a href="https://jvlangai.com/alive?utm_campaign=g1030-20" style="color:#38bdf8">jvlangai.com/alive</a> 与 <a href="https://jvlangai.com/feed.xml" style="color:#38bdf8">/feed.xml</a>，本页仅保留聚合快照，充值前请以主站实时绿灯为准。</p></details>
+
+  <footer>
+    开放聚合快照：<a href="https://github.com/2EU55/claude-code-anti-nerf-and-relay-audit/blob/main/data/anti-nerf-audit-2026-12-11.json" style="color:#38bdf8">anti-nerf-audit-2026-12-11.json</a> ·
+    主站实时监测：<a href="https://jvlangai.com/alive?utm_campaign=g1030-20" style="color:#38bdf8">jvlangai.com/alive</a> ·
+    关联专题：<a href="https://2eu55.github.io/ai-api-relay-monitor/" style="color:#38bdf8">存活监控主站</a> | <a href="https://2eu55.github.io/llm-api-pricing-vs-coding-plan/" style="color:#38bdf8">三轨省钱对比</a>
+  </footer>
+</div>
+</body>
+</html>
