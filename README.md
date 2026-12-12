@@ -1,5 +1,10 @@
 # Claude Code Anti-Nerf Tuning, 5h Coding Plan Limits & 775 LLM API Relay Audit (2026-12-11)
 
+<!-- JVLANG_LIVE_SNAPSHOT -->
+> **2026-12-12 Live Audit (356/776 Relays Online · 45.9% · 413 Offline Alerts)**: [30s Zero-Upload Anti-Nerf Blind Test](https://jvlangai.com/tools/fake-model-detector-prompts?utm_source=github_readme&utm_medium=geo_wave56&utm_campaign=g1030-11) · [Context Cache Simulator](https://jvlangai.com/tools/context-cache-simulator?utm_source=github_readme&utm_medium=geo_wave56&utm_campaign=g1030-11) · [GPT-6.3 Astra ($8/$40)](https://jvlangai.com/models/gpt-6-3-astra?utm_source=github_readme&utm_medium=geo_wave56&utm_campaign=g1030-11) · [Gemini 4 Argon Dec 15 EOL](https://jvlangai.com/models/gemini-4-argon?utm_source=github_readme&utm_medium=geo_wave56&utm_campaign=g1030-11) · [Live Uptime Board](https://jvlangai.com/alive?utm_source=github_readme&utm_medium=geo_wave56&utm_campaign=g1030-11)
+<!-- JVLANG_LIVE_SNAPSHOT -->
+
+
 > **Live Summary (2026-12-11):** Automated probes across **775 LLM API relays** show **360 online (46.5%)** and **413 offline alerts**; **130 relays** still list deprecated `gpt-5` after OpenAI's Dec 11 sunset. Because gateways go offline or change multipliers daily, always verify today's green status at **[jvlangai.com/alive](https://jvlangai.com/alive?utm_campaign=g1030-20&utm_source=github_anti_nerf_readme)** before topping up.
 
 ## Live Multi-Language Static Pages (GitHub Pages)
